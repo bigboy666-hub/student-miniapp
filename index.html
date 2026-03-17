@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #ffffff;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .title {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    .item {
+      margin-bottom: 10px;
+      color: #cccccc;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #2a2a2a;
+      color: white;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: #4a90e2;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="form" class="card">
+      <div class="title">Заполни профиль</div>
+
+      <input id="name" placeholder="Имя" />
+      <input id="group" placeholder="Группа" />
+      <input id="group_email" placeholder="Почта группы" />
+      <input id="email" placeholder="Корпоративная почта" />
+
+      <button onclick="saveData()">Сохранить</button>
+    </div>
+
+    <div id="main" class="card" style="display:none;">
+      <div class="title">Профиль</div>
+
+      <div class="item" id="name_view"></div>
+      <div class="item" id="group_view"></div>
+      <div class="item" id="email_view"></div>
+      <div class="item" id="group_email_view"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function saveData() {
+      const data = {
+        name: document.getElementById("name").value,
+        group: document.getElementById("group").value,
+        email: document.getElementById("email").value,
+        group_email: document.getElementById("group_email").value
+      };
+
+      localStorage.setItem("profile", JSON.stringify(data));
+      showProfile();
+    }
+
+    function showProfile() {
+      const data = JSON.parse(localStorage.getItem("profile"));
+
+      if (!data) return;
+
+      document.getElementById("form").style.display = "none";
+      document.getElementById("main").style.display = "block";
+
+      document.getElementById("name_view").innerText = "Имя: " + data.name;
+      document.getElementById("group_view").innerText = "Группа: " + data.group;
+      document.getElementById("email_view").innerText = "Личная почта: " + data.email;
+      document.getElementById("group_email_view").innerText = "Почта группы: " + data.group_email;
+    }
+
+    showProfile();
+  </script>
+</body>
+</html>
